@@ -1,0 +1,1588 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heng Tool — AI Tools & Automation Systems</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Kantumruy Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Kantumruy Pro"', 'sans-serif'],
+                        display: ['"Poppins"', '"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050a14',
+                            900: '#0a1220',
+                            800: '#101b2e',
+                        },
+                        tealaccent: '#2dd4bf',
+                        amberaccent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.08) 28%, rgba(5, 10, 20, 1) 65%), #050a14;
+            color: #cbd5e1;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Bottom & Side Ambient Auras */
+        .aura-glow {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: 0;
+        }
+
+        /* Hero Gradient Headline */
+        .gradient-blue {
+            background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Divider Bar under Headline */
+        .hero-divider {
+            height: 4px;
+            width: 140px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #f59e0b 100%);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.38);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Floating AI Robot Button Glow */
+        .ai-fab-glow {
+            box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.18), 0 0 28px rgba(14, 165, 233, 0.55);
+        }
+
+        /* Slide-out Drawer */
+        #navDrawer {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050a14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Smooth Fade In */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s ease-out forwards;
+        }
+
+        /* Animated Audio Waveform Bars for Voice Cloning */
+        .waveform-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #38bdf8 0%, #2dd4bf 100%);
+            height: 18%;
+            transition: height 0.15s ease;
+        }
+        .waveform-active .waveform-bar {
+            animation: waveBounce 0.9s ease-in-out infinite alternate;
+        }
+        @keyframes waveBounce {
+            0% { height: 15%; opacity: 0.55; }
+            50% { height: 95%; opacity: 1; }
+            100% { height: 30%; opacity: 0.75; }
+        }
+
+        /* Active Tool Tab */
+        .tool-tab.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(45, 212, 191, 0.18));
+            border-color: rgba(45, 212, 191, 0.6);
+            color: #ffffff;
+            box-shadow: 0 8px 24px -8px rgba(45, 212, 191, 0.35);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"].studio-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.22);
+            outline: none;
+        }
+        input[type="range"].studio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #2dd4bf;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.6);
+            border: 2px solid #050a14;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-tealaccent/30 selection:text-white">
+
+    <!-- Ambient Background Glows -->
+    <div class="aura-glow w-[420px] h-[420px] bg-sky-500/20 -top-24 left-1/2 -translate-x-1/2"></div>
+    <div class="aura-glow w-[360px] h-[360px] bg-purple-600/15 bottom-10 -right-28"></div>
+    <div class="aura-glow w-[320px] h-[320px] bg-teal-500/10 bottom-1/3 -left-24"></div>
+
+    <!-- Minimal Sticky Header -->
+    <header class="fixed top-0 inset-x-0 z-40 h-16 px-5 sm:px-8 flex items-center justify-between bg-navy-950/70 backdrop-blur-xl border-b border-white/10">
+        <!-- Left Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white text-sm shadow-md shadow-sky-500/25">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <span class="font-display font-extrabold uppercase tracking-wider text-white text-sm sm:text-base group-hover:text-sky-300 transition-colors">
+                HENG TOOL
+            </span>
+        </a>
+
+        <!-- Right Hamburger Menu Icon -->
+        <button id="menuToggleBtn" onclick="toggleDrawer(true)" aria-label="Open Navigation Menu"
+                class="p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Drawer Backdrop -->
+    <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Slide-out Navigation Drawer -->
+    <aside id="navDrawer" class="fixed top-0 right-0 z-50 h-full w-72 sm:w-80 bg-navy-900/95 backdrop-blur-2xl border-l border-white/10 translate-x-full flex flex-col justify-between p-6 shadow-2xl">
+        <div>
+            <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                <span class="font-display font-extrabold tracking-wider text-white uppercase">HENG TOOL</span>
+                <button onclick="toggleDrawer(false)" aria-label="Close Menu" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <nav class="mt-6 flex flex-col space-y-2 text-base font-medium">
+                <a href="#home" onclick="toggleDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 transition-colors">
+                    <i class="fa-solid fa-house w-5 text-center text-sky-400/80"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#ai-studio" onclick="toggleDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-tealaccent transition-colors">
+                    <i class="fa-solid fa-microphone-lines w-5 text-center text-tealaccent/90"></i>
+                    <span>AI Voice Clone Studio</span>
+                </a>
+                <a href="#services" onclick="toggleDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 transition-colors">
+                    <i class="fa-solid fa-microchip w-5 text-center text-indigo-400/80"></i>
+                    <span>AI Tools &amp; Services</span>
+                </a>
+                <a href="#workflow" onclick="toggleDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400 transition-colors">
+                    <i class="fa-solid fa-diagram-project w-5 text-center text-tealaccent/80"></i>
+                    <span>Workflow</span>
+                </a>
+                <a href="javascript:void(0)" onclick="toggleDrawer(false); openProjectModal();" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-tealaccent transition-colors">
+                    <i class="fa-regular fa-paper-plane w-5 text-center text-amberaccent/80"></i>
+                    <span>Contact</span>
+                </a>
+                <a href="https://link.payway.com.kh/ABAPAY776069488" target="_blank" rel="noopener noreferrer" onclick="toggleDrawer(false)"
+                   class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:border-sky-400/50 hover:bg-sky-500/10 transition-all mt-2">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-wallet w-5 text-center text-sky-400"></i>
+                        <span>Payment</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 text-xs text-slate-400 space-y-2">
+            <div class="flex items-center gap-2 text-slate-300">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tealaccent opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-tealaccent"></span>
+                </span>
+                <span>Phnom Penh (UTC+7)</span>
+            </div>
+            <p class="text-slate-500">AI Tools & Automation Systems</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION (Exact Reference Match) -->
+        <section id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-24 pb-14 max-w-4xl mx-auto">
+            <div class="animate-fade-up w-full flex flex-col items-center">
+                
+                <!-- Subtle Tag -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300 mb-6">
+                    <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i>
+                    <span>AI Workflows &bull; Smart Automation &bull; Strategy</span>
+                </div>
+
+                <!-- Large Bold Centered Headline -->
+                <h1 class="font-display font-extrabold text-[2.3rem] sm:text-5xl md:text-6xl leading-[1.12] tracking-tight text-white max-w-3xl">
+                    <span class="gradient-blue">AI tools &amp; scalable systems</span> that turn complex operations into high-performance automation.
+                </h1>
+
+                <!-- Short Gradient Accent Divider Line -->
+                <div class="hero-divider mx-auto my-7"></div>
+
+                <!-- Centered Intro Paragraph -->
+                <p class="text-base sm:text-lg md:text-[1.15rem] text-slate-300 leading-relaxed max-w-2xl mb-10 font-normal">
+                    <span id="greetingText">Good Evening</span>, I am <span class="text-amberaccent font-semibold">Heng Tool</span>, an AI Tool &amp; Automation specialist based in Phnom Penh. I transform complex operational challenges into smart AI workflows, automated tools, intelligent dashboards, and scalable cloud systems.
+                </p>
+
+                <!-- Two Stacked Full-Width CTA Buttons (max-w-md centered) -->
+                <div class="w-full max-w-md flex flex-col gap-3.5">
+                    <!-- Top Solid Teal Button -->
+                    <button onclick="openProjectModal()"
+                            class="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-tealaccent hover:bg-[#26d0b8] text-navy-950 font-bold text-base sm:text-lg shadow-lg shadow-tealaccent/20 transition-all active:scale-[0.98]">
+                        <i class="fa-regular fa-paper-plane text-lg"></i>
+                        <span>Start a Project</span>
+                    </button>
+
+                    <!-- Bottom Dark Translucent Payment Button -->
+                    <a href="https://link.payway.com.kh/ABAPAY776069488" target="_blank" rel="noopener noreferrer"
+                       class="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-slate-900/70 hover:bg-slate-800/80 border border-white/15 hover:border-sky-400/40 text-white font-semibold text-base sm:text-lg backdrop-blur-md transition-all active:scale-[0.98]">
+                        <i class="fa-solid fa-wallet text-slate-200"></i>
+                        <span>Payment</span>
+                        <i class="fa-solid fa-qrcode text-slate-300"></i>
+                    </a>
+                </div>
+
+                <!-- Status Badge & Live Phnom Penh Clock -->
+                <div class="mt-8 inline-flex items-center gap-2.5 text-sm text-slate-300 font-medium">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tealaccent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tealaccent"></span>
+                    </span>
+                    <span>Phnom Penh (UTC+7)</span>
+                    <span class="text-slate-500">&bull;</span>
+                    <span id="liveClock" class="font-mono text-sky-300 tracking-wide">--:--:--</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERACTIVE AI TOOLS STUDIO (Flagship: AI Voice Cloning) -->
+        <section id="ai-studio" class="py-16 px-5 sm:px-8 max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-xs font-semibold uppercase tracking-[0.16em] text-tealaccent">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Interactive AI Studio
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+                    AI Voice Cloning &amp; Creative Tools
+                </h2>
+                <p class="text-slate-400 mt-2.5 max-w-2xl mx-auto text-sm sm:text-base">
+                    សាកល្បងឧបករណ៍ AI របស់ <strong>Heng Tool</strong> ដោយផ្ទាល់៖ <strong>Clone Voice (ចម្លងសំឡេង AI)</strong>, សរសេរ Script &amp; Lyrics, បង្កើត Prompt រូបភាព, បកប្រែ និង Telegram Bot Builder។
+                </p>
+            </div>
+
+            <!-- Tool Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-7" role="tablist">
+                <button onclick="switchToolTab('voice')" id="tab-voice" class="tool-tab active px-4 py-2.5 rounded-xl bg-navy-900/80 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-microphone-lines text-tealaccent"></i>
+                    <span>Clone Voice</span>
+                </button>
+                <button onclick="switchToolTab('script')" id="tab-script" class="tool-tab px-4 py-2.5 rounded-xl bg-navy-900/80 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-feather-pointed text-sky-400"></i>
+                    <span>Script &amp; Lyrics</span>
+                </button>
+                <button onclick="switchToolTab('prompt')" id="tab-prompt" class="tool-tab px-4 py-2.5 rounded-xl bg-navy-900/80 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-image text-indigo-400"></i>
+                    <span>Image Prompt</span>
+                </button>
+                <button onclick="switchToolTab('translate')" id="tab-translate" class="tool-tab px-4 py-2.5 rounded-xl bg-navy-900/80 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-language text-amberaccent"></i>
+                    <span>TTS &amp; Translator</span>
+                </button>
+                <button onclick="switchToolTab('bot')" id="tab-bot" class="tool-tab px-4 py-2.5 rounded-xl bg-navy-900/80 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-brands fa-telegram text-sky-400"></i>
+                    <span>Bot Builder</span>
+                </button>
+            </div>
+
+            <!-- PANEL 1: AI VOICE CLONING STUDIO (Flagship) -->
+            <div id="panel-voice" class="tool-panel glass-card rounded-3xl p-6 sm:p-8 border border-tealaccent/25">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                    <!-- Left Controls: Sample Upload / Record + Presets + Sliders -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-wave-square text-tealaccent"></i>
+                                    <span>1. Voice Sample (សំឡេងគំរូ)</span>
+                                </h3>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-tealaccent/15 text-tealaccent font-semibold">Live Mic</span>
+                            </div>
+
+                            <!-- Upload / Record Dropzone -->
+                            <div class="p-4 rounded-2xl bg-navy-950/70 border border-dashed border-sky-400/35 hover:border-tealaccent/70 transition-colors text-center">
+                                <input type="file" id="voiceFileInput" accept="audio/*" class="hidden" onchange="handleVoiceUpload(event)">
+                                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                                    <button type="button" onclick="document.getElementById('voiceFileInput').click()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-2 transition-colors">
+                                        <i class="fa-solid fa-cloud-arrow-up text-sky-400"></i>
+                                        <span>Upload Audio</span>
+                                    </button>
+                                    <button type="button" id="recordSampleBtn" onclick="toggleRecordSample()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-semibold flex items-center gap-2 transition-colors">
+                                        <i class="fa-solid fa-microphone"></i>
+                                        <span id="recordBtnLabel">Record Mic</span>
+                                    </button>
+                                    <button type="button" id="downloadSampleBtn" onclick="downloadVoiceSample()" class="hidden px-3.5 py-2 rounded-xl bg-tealaccent/20 hover:bg-tealaccent/30 border border-tealaccent/40 text-tealaccent text-xs font-semibold flex items-center gap-2 transition-colors">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>Save</span>
+                                    </button>
+                                </div>
+                                <p id="sampleStatus" class="text-xs text-slate-400 mt-2.5 truncate">No sample uploaded yet &bull; Click Record Mic or Upload</p>
+                                <audio id="sampleAudioPlayer" controls class="hidden w-full h-9 mt-3 rounded-lg"></audio>
+                            </div>
+                        </div>
+
+                        <!-- Voice Preset Selector -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">2. Voice Preset (ជ្រើសរើសសំឡេង)</label>
+                            <select id="voicePreset" onchange="applyVoicePreset()" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-tealaccent">
+                                <option value="km-studio">🇰🇭 Khmer Studio Narrator (សំឡេងអានព័ត៌មានខ្មែរ)</option>
+                                <option value="km-warm">🇰🇭 Khmer Warm Host (សំឡេងពិធីករស្រទន់)</option>
+                                <option value="en-creator">🇺🇸 English Pro Creator (YouTube / Reels)</option>
+                                <option value="en-calm">🇬🇧 English Calm Storyteller</option>
+                                <option value="zh-modern">🇨🇳 Chinese Modern Voice (中文配音)</option>
+                            </select>
+                        </div>
+
+                        <!-- Pitch / Speed / Stability Sliders -->
+                        <div class="space-y-3.5 p-4 rounded-2xl bg-navy-950/60 border border-white/10">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300 font-medium">Pitch (កម្ពស់សំឡេង)</span>
+                                    <span id="pitchVal" class="font-mono text-tealaccent">1.00</span>
+                                </div>
+                                <input type="range" id="voicePitch" min="0.5" max="1.6" step="0.05" value="1.0" class="studio-slider w-full" oninput="updateVoiceSliderLabels()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300 font-medium">Speed (ល្បឿននិយាយ)</span>
+                                    <span id="speedVal" class="font-mono text-sky-400">1.00x</span>
+                                </div>
+                                <input type="range" id="voiceSpeed" min="0.6" max="1.5" step="0.05" value="1.0" class="studio-slider w-full" oninput="updateVoiceSliderLabels()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300 font-medium">Stability (ភាពច្បាស់ និងស្ថិរភាព)</span>
+                                    <span id="stabilityVal" class="font-mono text-amberaccent">82%</span>
+                                </div>
+                                <input type="range" id="voiceStability" min="20" max="100" step="1" value="82" class="studio-slider w-full" oninput="updateVoiceSliderLabels()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Workspace: Text Input, Animated Waveform & Actions -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="cloneTextInput" class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-align-left text-sky-400"></i>
+                                    <span>3. Script to Synthesize (វាយអត្ថបទ)</span>
+                                </label>
+                                <span id="charCount" class="text-xs font-mono text-slate-400">0 / 500</span>
+                            </div>
+                            <textarea id="cloneTextInput" rows="5" maxlength="500" oninput="updateCharCount()"
+                                      placeholder="សូមវាយអត្ថបទជាភាសាខ្មែរ អង់គ្លេស ឬចិន... Example: Welcome to Heng Tool AI Voice Cloning Studio!"
+                                      class="w-full p-4 rounded-2xl bg-navy-950/80 border border-white/15 text-white text-sm sm:text-base placeholder-slate-500 focus:outline-none focus:border-tealaccent resize-none leading-relaxed">Welcome to Heng Tool AI Voice Cloning Studio! Turn any script into natural, expressive audio in seconds.</textarea>
+                        </div>
+
+                        <!-- Simulated Live Waveform Visualizer -->
+                        <div class="p-4 rounded-2xl bg-navy-950/80 border border-white/10">
+                            <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                <span id="waveStatus" class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-slate-500" id="waveDot"></span>
+                                    <span>Ready to synthesize</span>
+                                </span>
+                                <span class="font-mono text-sky-300" id="waveMeta">48 kHz &bull; Studio Mono</span>
+                            </div>
+                            <div id="waveformContainer" class="h-14 flex items-center justify-between gap-1 px-1">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" onclick="synthesizeClonedVoice()" id="playCloneBtn"
+                                    class="flex-1 min-w-[180px] px-5 py-3.5 rounded-xl bg-tealaccent hover:bg-[#26d0b8] text-navy-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-tealaccent/20 transition-all active:scale-[0.98]">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Generate &amp; Preview Voice</span>
+                            </button>
+                            <button type="button" onclick="stopClonedVoice()"
+                                    class="px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm flex items-center gap-2 transition-colors">
+                                <i class="fa-solid fa-stop"></i>
+                                <span>Stop</span>
+                            </button>
+                            <button type="button" onclick="copyVoiceSettings()"
+                                    class="px-4 py-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 font-semibold text-sm flex items-center gap-2 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy Settings</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: AI SCRIPT & LYRICS WRITER -->
+            <div id="panel-script" class="tool-panel hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-feather-pointed text-sky-400"></i>
+                            <span>Real AI Script &amp; Lyrics Writer</span>
+                        </h3>
+                        <p class="text-sm text-slate-400">បង្កើតស្គ្រីបវីដេអូ TikTok, YouTube, Caption លក់ដូរ ឬទំនុកច្រៀង (C-Pop / K-Pop Lyrics) ពិតៗដោយ Gemini AI។</p>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5">Topic / Idea (ប្រធានបទ)</label>
+                            <input type="text" id="scriptTopic" placeholder="e.g. Heartbreak C-Pop song about Phnom Penh rain"
+                                   class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">Format</label>
+                                <select id="scriptFormat" class="w-full px-3.5 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400">
+                                    <option value="TikTok / Reels Hook Script (30s)">TikTok Script (30s)</option>
+                                    <option value="YouTube Tech Review Intro">YouTube Intro</option>
+                                    <option value="C-Pop Song Lyrics (Verse + Chorus + Bridge)">C-Pop Lyrics</option>
+                                    <option value="K-Pop Song Lyrics (Verse + Chorus + Rap)">K-Pop Lyrics</option>
+                                    <option value="High-Converting Facebook/Telegram Marketing Caption">Marketing Caption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">Language</label>
+                                <select id="scriptLang" class="w-full px-3.5 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400">
+                                    <option value="Khmer (ខ្មែរ)">🇰🇭 Khmer</option>
+                                    <option value="English">🇺🇸 English</option>
+                                    <option value="Chinese (中文)">🇨🇳 Chinese</option>
+                                    <option value="Korean (한국어)">🇰🇷 Korean</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="genScriptBtn" onclick="generateScriptOutput()" class="w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Generate with Gemini AI</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Generated Output</span>
+                            <button onclick="copyElementText('scriptOutput')" class="text-xs text-tealaccent hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <textarea id="scriptOutput" readonly rows="10" placeholder="Your real AI script, lyrics, or caption will appear here..."
+                                  class="flex-1 w-full p-4 rounded-2xl bg-navy-950/80 border border-white/10 text-slate-200 text-sm leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: AI IMAGE GENERATOR & PROMPT ENHANCER -->
+            <div id="panel-prompt" class="tool-panel hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-image text-indigo-400"></i>
+                            <span>Real AI Image Generator &amp; Prompt Studio</span>
+                        </h3>
+                        <p class="text-sm text-slate-400">បង្កើតរូបភាពពិតៗដោយផ្ទាល់ (Gemini Image AI) ឬបម្លែង Prompt ឱ្យកាន់តែស្អាត។</p>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5">Subject / Description (អ្វីដែលអ្នកចង់បង្កើត)</label>
+                            <textarea id="promptSubject" rows="3" placeholder="e.g. Futuristic Angkor Wat at night with glowing neon cyan reflections on the water"
+                                      class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-indigo-400 resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">Art Style</label>
+                                <select id="promptStyle" class="w-full px-3.5 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-indigo-400">
+                                    <option value="cinematic photorealistic, 8K, dramatic volumetric lighting">Cinematic 8K</option>
+                                    <option value="cyberpunk neon futuristic aesthetic, glowing cyan and purple lights">Cyberpunk Neon</option>
+                                    <option value="3D Pixar Unreal Engine 5 render, vibrant studio lighting">3D UE5 Render</option>
+                                    <option value="minimalist luxury branding, dark navy and gold rim lighting">Minimalist Luxury</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">Aspect Ratio</label>
+                                <select id="promptRatio" class="w-full px-3.5 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-indigo-400">
+                                    <option value="1:1">1:1 Square</option>
+                                    <option value="16:9">16:9 Landscape</option>
+                                    <option value="9:16">9:16 Reels / Story</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button id="genImageBtn" onclick="generateRealImage()" class="flex-1 min-w-[160px] py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Generate Real Image</span>
+                            </button>
+                            <button id="enhancePromptBtn" onclick="enhanceImagePrompt()" class="px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-sparkles text-tealaccent"></i>
+                                <span>Enhance Prompt</span>
+                            </button>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Enhanced Prompt</span>
+                                <button onclick="copyElementText('promptOutput')" class="text-xs text-tealaccent hover:underline flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <textarea id="promptOutput" readonly rows="3" placeholder="Enhanced AI prompt will appear here..."
+                                      class="w-full p-3 rounded-xl bg-navy-950/80 border border-white/10 text-slate-300 text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Generated Image Preview</span>
+                            <a id="downloadImageLink" download="heng-tool-ai.png" class="hidden text-xs text-tealaccent hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-download"></i> Download PNG
+                            </a>
+                        </div>
+                        <div id="imagePreviewBox" class="flex-1 min-h-[280px] rounded-2xl bg-navy-950/80 border border-white/10 flex flex-col items-center justify-center p-4 overflow-hidden relative">
+                            <div id="imagePlaceholderState" class="text-center text-slate-500 space-y-2">
+                                <i class="fa-regular fa-image text-4xl text-slate-600"></i>
+                                <p class="text-xs">Click <strong>Generate Real Image</strong> to create AI artwork</p>
+                            </div>
+                            <div id="imageLoadingState" class="hidden text-center text-indigo-300 space-y-3">
+                                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-tealaccent"></i>
+                                <p class="text-xs font-medium">Creating your image with Gemini AI...</p>
+                            </div>
+                            <img id="generatedImageEl" alt="AI Generated Artwork" class="hidden w-full h-full max-h-[380px] object-contain rounded-xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: AI TTS & TRANSLATOR -->
+            <div id="panel-translate" class="tool-panel hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-language text-amberaccent"></i>
+                                <span>Smart AI Translator &amp; Voice Reader</span>
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-1">បកប្រែពិតៗដោយ Gemini AI (Khmer &harr; English &harr; Chinese &harr; Korean) និងចាក់សំឡេងអាន។</p>
+                        </div>
+                        <select id="translateTarget" class="px-4 py-2.5 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-amberaccent">
+                            <option value="km">To Khmer (ខ្មែរ)</option>
+                            <option value="en">To English</option>
+                            <option value="zh">To Chinese (中文)</option>
+                            <option value="ko">To Korean (한국어)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <textarea id="translateInput" rows="5" placeholder="Type text to translate and speak..."
+                                  class="w-full p-4 rounded-2xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-amberaccent resize-none">Hello, welcome to Heng Tool AI automation hub.</textarea>
+                        <textarea id="translateOutput" readonly rows="5" placeholder="Real AI translation will appear here..."
+                                  class="w-full p-4 rounded-2xl bg-navy-950/80 border border-white/10 text-slate-200 text-sm focus:outline-none resize-none"></textarea>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button id="translateBtn" onclick="runRealTranslate()" class="px-5 py-3 rounded-xl bg-amberaccent hover:bg-amber-400 text-navy-950 font-bold text-sm transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>Translate with AI</span>
+                        </button>
+                        <button onclick="speakTranslatedOutput()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-colors">
+                            <i class="fa-solid fa-volume-high mr-2 text-tealaccent"></i>Speak Output
+                        </button>
+                        <button onclick="copyElementText('translateOutput')" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-semibold text-sm transition-colors">
+                            <i class="fa-regular fa-copy mr-1.5"></i>Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 5: AI TELEGRAM BOT CODE & WEBHOOK GENERATOR -->
+            <div id="panel-bot" class="tool-panel hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+                            <i class="fa-brands fa-telegram text-sky-400"></i>
+                            <span>Telegram Bot Webhook Code Generator</span>
+                        </h3>
+                        <p class="text-sm text-slate-400">បង្កើតកូដ <strong>Google Apps Script</strong> ពិតៗរួចរាល់សម្រាប់ Copy ដាក់ដំណើរការ Telegram Bot ភ្ជាប់លីង <strong>ABA PayWay</strong>។</p>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5">Bot Token (ពី @BotFather)</label>
+                            <input type="text" id="botTokenInput" placeholder="e.g. 123456789:ABCdefGHIjklMNO..."
+                                   class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm font-mono focus:outline-none focus:border-sky-400">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">Admin Chat ID</label>
+                                <input type="text" id="botChatIdInput" placeholder="e.g. 987654321"
+                                       class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm font-mono focus:outline-none focus:border-sky-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-300 mb-1.5">Primary Workflow</label>
+                                <select id="botWorkflow" class="w-full px-3.5 py-3 rounded-xl bg-navy-950/80 border border-white/15 text-white text-sm focus:outline-none focus:border-sky-400">
+                                    <option value="payway">ABA PayWay Payment &amp; Receipt Bot</option>
+                                    <option value="support">24/7 AI Customer Support Bot</option>
+                                    <option value="notify">Order &amp; Lead Alert Bot</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="generateBotBlueprint()" class="w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Generate Google Apps Script Code</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Ready-to-Paste Code.gs</span>
+                            <button onclick="copyElementText('botOutput')" class="text-xs text-tealaccent hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy Code
+                            </button>
+                        </div>
+                        <textarea id="botOutput" readonly rows="11" placeholder="Click Generate to create your ready-to-paste Google Apps Script Telegram Bot webhook code..."
+                                  class="flex-1 w-full p-4 rounded-2xl bg-navy-950/80 border border-white/10 text-tealaccent font-mono text-xs leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE AI CAPABILITIES SECTION -->
+        <section id="services" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Core AI Capabilities</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+                    Intelligent systems built for speed
+                </h2>
+                <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Tailored AI automation tools engineered to eliminate repetitive work and accelerate your business operations.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 text-xl mb-5">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2.5">AI Workflow Automation</h3>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Connect Telegram, Google Workspace, CRMs, and webhooks into self-running AI pipelines that process leads, reports, and daily tasks automatically.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400 text-xl mb-5">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2.5">Custom AI Assistants</h3>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Deploy intelligent Khmer &amp; English chatbots trained on your business knowledge to handle customer inquiries, bookings, and internal support 24/7.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7">
+                    <div class="w-12 h-12 rounded-xl bg-teal-500/15 border border-teal-400/25 flex items-center justify-center text-tealaccent text-xl mb-5">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2.5">Data &amp; Analytics Dashboards</h3>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Real-time operational dashboards that aggregate data across platforms and surface clear AI-driven insights for faster decision-making.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amberaccent text-xl mb-5">
+                        <i class="fa-solid fa-cloud-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2.5">API &amp; Cloud Integration</h3>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Reliable cloud deployments, custom REST API integrations, and scalable payment workflows including ABA PayWay links and automated notifications.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW SECTION -->
+        <section id="workflow" class="py-16 px-5 sm:px-8 max-w-6xl mx-auto">
+            <div class="glass-card rounded-3xl p-7 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-white/10">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-tealaccent">How We Work</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5">
+                            From idea to live automation
+                        </h2>
+                    </div>
+                    <button onclick="openProjectModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-tealaccent hover:bg-[#26d0b8] text-navy-950 font-bold text-sm transition-all self-start md:self-auto">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span>Discuss Your Project</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-2xl bg-navy-950/50 border border-white/5">
+                        <div class="font-display font-extrabold text-2xl text-sky-400 mb-2">01</div>
+                        <h4 class="font-semibold text-white mb-1.5">Discovery &amp; Strategy</h4>
+                        <p class="text-sm text-slate-400">We map out your manual bottlenecks and design a clear AI automation architecture.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-navy-950/50 border border-white/5">
+                        <div class="font-display font-extrabold text-2xl text-indigo-400 mb-2">02</div>
+                        <h4 class="font-semibold text-white mb-1.5">Build &amp; Integrate</h4>
+                        <p class="text-sm text-slate-400">We develop custom AI tools, prompts, bots, and dashboards connected to your live APIs.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-navy-950/50 border border-white/5">
+                        <div class="font-display font-extrabold text-2xl text-amberaccent mb-2">03</div>
+                        <h4 class="font-semibold text-white mb-1.5">Deploy &amp; Scale</h4>
+                        <p class="text-sm text-slate-400">Launch reliably on the cloud with continuous monitoring, support, and optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 border-t border-white/10 mt-10 py-10 px-5 sm:px-8 text-center">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="font-display font-bold text-white tracking-wider uppercase">
+                HENG TOOL
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#services" class="hover:text-sky-400 transition-colors">Services</a>
+                <a href="#workflow" class="hover:text-sky-400 transition-colors">Workflow</a>
+                <a href="https://link.payway.com.kh/ABAPAY776069488" target="_blank" rel="noopener noreferrer" class="text-tealaccent hover:underline font-medium">
+                    ABA PayWay
+                </a>
+            </div>
+            <div class="text-xs text-slate-500">&copy; 2026 Heng Tool. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Floating Bottom-Right Buttons (Exact Reference Position) -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3.5">
+        <!-- Upper Scroll-to-Top Blue Circular Button -->
+        <button id="scrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top"
+                class="w-11 h-11 rounded-full bg-sky-500 hover:bg-sky-400 text-white shadow-lg shadow-sky-500/35 flex items-center justify-center transition-all active:scale-90">
+            <i class="fa-solid fa-chevron-up text-sm"></i>
+        </button>
+
+        <!-- Lower Glowing AI Assistant Robot Circular Button -->
+        <button onclick="openChatModal()" aria-label="Open AI Assistant"
+                class="w-14 h-14 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white ai-fab-glow flex items-center justify-center transition-all active:scale-95">
+            <i class="fa-solid fa-robot text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Start a Project Inquiry Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-card rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-navy-900/80">
+                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2.5">
+                    <i class="fa-regular fa-paper-plane text-tealaccent"></i>
+                    <span>Start a Project</span>
+                </h3>
+                <button onclick="closeProjectModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleProjectSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+                    <input type="text" id="projName" required placeholder="e.g. Sokha"
+                           class="w-full px-4 py-3 rounded-xl bg-navy-950/70 border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-tealaccent transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Telegram / Phone / Email</label>
+                    <input type="text" id="projContact" required placeholder="e.g. @username or 012 345 678"
+                           class="w-full px-4 py-3 rounded-xl bg-navy-950/70 border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-tealaccent transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">What AI tool or automation do you need?</label>
+                    <textarea id="projDetails" rows="3" required placeholder="Describe your workflow, chatbot, or dashboard idea..."
+                              class="w-full px-4 py-3 rounded-xl bg-navy-950/70 border border-white/15 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-tealaccent transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="pt-1 flex flex-col gap-2.5">
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-tealaccent hover:bg-[#26d0b8] text-navy-950 font-bold text-sm transition-all">
+                        Send Project Inquiry
+                    </button>
+                    <a href="https://link.payway.com.kh/ABAPAY776069488" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center text-xs text-slate-300 hover:text-white font-medium transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wallet text-sky-400"></i>
+                        <span>Already agreed on a quote? Pay via ABA PayWay</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive AI Chat Modal -->
+    <div id="chatModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm">
+        <div class="w-full sm:max-w-md h-[82vh] sm:h-[540px] bg-navy-900 border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+            <!-- Chat Header -->
+            <div class="px-5 py-4 bg-navy-950/90 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-robot text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-white text-sm">Heng Tool AI</div>
+                        <div class="text-[11px] text-tealaccent flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tealaccent"></span> Online &bull; Instant Answers
+                        </div>
+                    </div>
+                </div>
+                <button onclick="closeChatModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-sm">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-sm px-4 py-2.5 text-slate-200 max-w-[85%] leading-relaxed">
+                        Hello! I am the <strong>Heng Tool</strong> AI Assistant. Ask me about our AI workflow automation, custom assistants, or jump directly to ABA PayWay.
+                    </div>
+                </div>
+
+                <!-- Quick Replies -->
+                <div class="flex flex-wrap gap-2 pl-9">
+                    <button onclick="sendQuickReply('What AI services do you offer?')" class="px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs hover:bg-sky-500/25 transition-colors">
+                        AI Services
+                    </button>
+                    <button onclick="sendQuickReply('How do I pay?')" class="px-3 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-tealaccent text-xs hover:bg-teal-500/25 transition-colors">
+                        Payment Link
+                    </button>
+                    <button onclick="sendQuickReply('Start a project')" class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amberaccent text-xs hover:bg-amber-500/25 transition-colors">
+                        Start a Project
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <form onsubmit="handleChatSubmit(event)" class="p-3 bg-navy-950/90 border-t border-white/10 flex items-center gap-2">
+                <input type="text" id="chatInput" placeholder="Ask about Heng Tool AI..." autocomplete="off"
+                       class="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                <button type="submit" class="w-10 h-10 rounded-xl bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy-900 border border-tealaccent/50 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-tealaccent"></i>
+        <span id="toastText">Message received!</span>
+    </div>
+
+    <script>
+        const PAYWAY_URL = 'https://link.payway.com.kh/ABAPAY776069488';
+
+        // Live Phnom Penh Clock (UTC+7) & Dynamic Greeting
+        function updatePhnomPenhClock() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Asia/Phnom_Penh',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            const timeStr = now.toLocaleTimeString('en-US', options);
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) clockEl.textContent = timeStr;
+
+            // Update Greeting
+            const hour24 = parseInt(now.toLocaleTimeString('en-US', {
+                timeZone: 'Asia/Phnom_Penh',
+                hour: '2-digit',
+                hour12: false
+            }), 10);
+
+            const greetingEl = document.getElementById('greetingText');
+            if (greetingEl) {
+                if (hour24 >= 5 && hour24 < 12) greetingEl.textContent = 'Good Morning';
+                else if (hour24 >= 12 && hour24 < 17) greetingEl.textContent = 'Good Afternoon';
+                else greetingEl.textContent = 'Good Evening';
+            }
+        }
+
+        // Slide-out Drawer Toggle
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('navDrawer');
+            const backdrop = document.getElementById('drawerBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        // Project Inquiry Modal
+        function openProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeProjectModal();
+        });
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('projName').value.trim();
+            closeProjectModal();
+            e.target.reset();
+            showToast(`Thank you ${name}! Your project request has been noted.`);
+        }
+
+        // AI Chat Modal
+        function openChatModal() {
+            const modal = document.getElementById('chatModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('chatInput').focus(), 100);
+        }
+        function closeChatModal() {
+            const modal = document.getElementById('chatModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('chatModal').addEventListener('click', (e) => {
+            if (e.target.id === 'chatModal') closeChatModal();
+        });
+
+        function appendChatMessage(sender, htmlContent) {
+            const container = document.getElementById('chatMessages');
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `<div class="bg-sky-500 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[82%] leading-relaxed">${htmlContent}</div>`;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-sm px-4 py-2.5 text-slate-200 max-w-[85%] leading-relaxed">${htmlContent}</div>
+                `;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function getBotReply(query) {
+            const q = query.toLowerCase();
+            if (q.includes('pay') || q.includes('aba') || q.includes('link')) {
+                return `You can complete your payment directly via <strong>ABA PayWay</strong> here:<br><a href="${PAYWAY_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-tealaccent text-navy-950 font-bold text-xs">Open ABA PayWay <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`;
+            }
+            if (q.includes('service') || q.includes('offer') || q.includes('ai') || q.includes('tool')) {
+                return `<strong>Heng Tool</strong> specializes in 4 core areas:<br>&bull; AI Workflow Automation<br>&bull; Custom AI Assistants (Khmer &amp; English)<br>&bull; Data &amp; Analytics Dashboards<br>&bull; API &amp; Cloud Integration`;
+            }
+            if (q.includes('start') || q.includes('project') || q.includes('contact')) {
+                return `Let's build something smart together! Click below to open the inquiry form:<br><button onclick="closeChatModal(); openProjectModal();" class="mt-2 px-3 py-1.5 rounded-lg bg-sky-500 text-white font-semibold text-xs">Start a Project</button>`;
+            }
+            return `Thanks for reaching out to <strong>Heng Tool</strong>! You can explore our AI services above, start a project inquiry, or pay directly via <a href="${PAYWAY_URL}" target="_blank" rel="noopener noreferrer" class="text-tealaccent underline">ABA PayWay</a>.`;
+        }
+
+        function sendQuickReply(text) {
+            appendChatMessage('user', text);
+            setTimeout(() => appendChatMessage('bot', getBotReply(text)), 350);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            appendChatMessage('user', text);
+            askChatGemini(text);
+        }
+
+        // ==============================
+        // GEMINI API HELPER (WITH BACKOFF)
+        // ==============================
+        const apiKey = "";
+
+        async function fetchWithBackoff(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i <= maxRetries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
+                } catch (err) {
+                    if (i === maxRetries) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function callGeminiText(userPrompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }]
+            };
+            if (systemInstruction) {
+                payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+            }
+            const result = await fetchWithBackoff(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            return result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        async function askChatGemini(userText) {
+            const typingId = 'typing-' + Date.now();
+            const container = document.getElementById('chatMessages');
+            const wrapper = document.createElement('div');
+            wrapper.id = typingId;
+            wrapper.className = 'flex items-start gap-2.5';
+            wrapper.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-sm px-4 py-2.5 text-slate-400 text-xs italic">Thinking...</div>
+            `;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+
+            try {
+                const sys = `You are Heng Tool AI Assistant, based in Phnom Penh, Cambodia. Answer concisely and helpfully in the user's language (Khmer, English, Chinese, or Korean). Mention our ABA PayWay link (${PAYWAY_URL}) only if they ask about payment.`;
+                const reply = await callGeminiText(userText, sys);
+                const el = document.getElementById(typingId);
+                if (el) el.remove();
+                appendChatMessage('bot', reply.replace(/\n/g, '<br>'));
+            } catch {
+                const el = document.getElementById(typingId);
+                if (el) el.remove();
+                appendChatMessage('bot', getBotReply(userText));
+            }
+        }
+
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordedAudioUrl = null;
+        let isRecordingSample = false;
+
+        function handleVoiceUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
+            recordedAudioUrl = URL.createObjectURL(file);
+            const player = document.getElementById('sampleAudioPlayer');
+            player.src = recordedAudioUrl;
+            player.classList.remove('hidden');
+            document.getElementById('downloadSampleBtn').classList.remove('hidden');
+            document.getElementById('sampleStatus').textContent = `Loaded sample: ${file.name}`;
+            showToast(`Audio sample "${file.name}" loaded!`);
+        }
+
+        async function toggleRecordSample() {
+            const btnLabel = document.getElementById('recordBtnLabel');
+            const statusEl = document.getElementById('sampleStatus');
+            const wave = document.getElementById('waveformContainer');
+            const player = document.getElementById('sampleAudioPlayer');
+
+            if (!isRecordingSample) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    recordedChunks = [];
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+                    };
+                    mediaRecorder.onstop = () => {
+                        const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+                        if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
+                        recordedAudioUrl = URL.createObjectURL(blob);
+                        player.src = recordedAudioUrl;
+                        player.classList.remove('hidden');
+                        document.getElementById('downloadSampleBtn').classList.remove('hidden');
+                        statusEl.textContent = `Recorded sample ready (${Math.round(blob.size / 1024)} KB)`;
+                        stream.getTracks().forEach(t => t.stop());
+                        wave.classList.remove('waveform-active');
+                        showToast('Microphone sample recorded & ready to play/save!');
+                    };
+                    mediaRecorder.start();
+                    isRecordingSample = true;
+                    btnLabel.textContent = 'Stop Rec';
+                    statusEl.textContent = 'Recording live microphone... click Stop Rec when done.';
+                    wave.classList.add('waveform-active');
+                } catch {
+                    statusEl.textContent = 'Microphone permission denied or unavailable.';
+                    showToast('Please allow microphone access to record.');
+                }
+            } else {
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                }
+                isRecordingSample = false;
+                btnLabel.textContent = 'Record Mic';
+            }
+        }
+
+        function downloadVoiceSample() {
+            if (!recordedAudioUrl) return;
+            const a = document.createElement('a');
+            a.href = recordedAudioUrl;
+            a.download = 'heng-tool-voice-sample.webm';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Voice sample download started!');
+        }
+
+        // REAL AI SCRIPT & LYRICS WRITER (GEMINI API)
+        async function generateScriptOutput() {
+            const topic = document.getElementById('scriptTopic').value.trim();
+            if (!topic) { showToast('Please enter a topic or idea first.'); return; }
+            const format = document.getElementById('scriptFormat').value;
+            const lang = document.getElementById('scriptLang').value;
+            const btn = document.getElementById('genScriptBtn');
+            const out = document.getElementById('scriptOutput');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Generating...</span>';
+            out.value = 'Connecting to Gemini AI...';
+
+            try {
+                const prompt = `Write a creative, engaging ${format} in ${lang} about: "${topic}". Make it natural, ready to use, and formatted cleanly.`;
+                const text = await callGeminiText(prompt, 'You are an expert viral scriptwriter, songwriter (C-Pop/K-Pop/Pop), and digital marketing copywriter for Heng Tool.');
+                out.value = text;
+                showToast('Generated successfully with Gemini AI!');
+            } catch {
+                out.value = 'Unable to connect to Gemini AI right now. Please try again in a moment.';
+                showToast('AI request failed. Please try again.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Generate with Gemini AI</span>';
+            }
+        }
+
+        // REAL AI IMAGE GENERATOR & PROMPT ENHANCER (GEMINI API)
+        async function enhanceImagePrompt() {
+            const subject = document.getElementById('promptSubject').value.trim();
+            if (!subject) { showToast('Please describe your image idea first.'); return; }
+            const style = document.getElementById('promptStyle').value;
+            const ratio = document.getElementById('promptRatio').value;
+            const btn = document.getElementById('enhancePromptBtn');
+            const out = document.getElementById('promptOutput');
+
+            btn.disabled = true;
+            out.value = 'Enhancing prompt with Gemini AI...';
+            try {
+                const text = await callGeminiText(
+                    `Transform this idea into a concise, high-impact English image generation prompt incorporating "${style}" and aspect ratio ${ratio}:\n\n${subject}`,
+                    'Return only the final enhanced image prompt text without quotes or extra explanation.'
+                );
+                out.value = text.trim();
+                showToast('Prompt enhanced!');
+            } catch {
+                out.value = `${subject}, ${style}, ultra-detailed --ar ${ratio}`;
+                showToast('Applied quick style enhancement.');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function generateRealImage() {
+            const subject = document.getElementById('promptOutput').value.trim() || document.getElementById('promptSubject').value.trim();
+            if (!subject) { showToast('Please enter a prompt or description first.'); return; }
+            const style = document.getElementById('promptStyle').value;
+            const ratio = document.getElementById('promptRatio').value;
+            const finalPrompt = `${subject}, ${style}`;
+
+            const btn = document.getElementById('genImageBtn');
+            const placeholder = document.getElementById('imagePlaceholderState');
+            const loading = document.getElementById('imageLoadingState');
+            const imgEl = document.getElementById('generatedImageEl');
+            const dlLink = document.getElementById('downloadImageLink');
+
+            btn.disabled = true;
+            placeholder.classList.add('hidden');
+            imgEl.classList.add('hidden');
+            dlLink.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ role: 'user', parts: [{ text: finalPrompt }] }],
+                    generationConfig: {
+                        responseModalities: ['IMAGE'],
+                        imageConfig: { aspectRatio: ratio }
+                    }
+                };
+                const result = await fetchWithBackoff(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                if (!part) throw new Error('No image returned');
+                const imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                imgEl.src = imageUrl;
+                imgEl.classList.remove('hidden');
+                dlLink.href = imageUrl;
+                dlLink.classList.remove('hidden');
+                showToast('AI image generated!');
+            } catch {
+                placeholder.classList.remove('hidden');
+                showToast('Image generation failed. Please try again.');
+            } finally {
+                loading.classList.add('hidden');
+                btn.disabled = false;
+            }
+        }
+
+        // REAL SMART TRANSLATOR & TTS (GEMINI API)
+        async function runRealTranslate() {
+            const input = document.getElementById('translateInput').value.trim();
+            if (!input) { showToast('Please enter text to translate.'); return; }
+            const target = document.getElementById('translateTarget').value;
+            const langNames = { km: 'Khmer (ខ្មែរ)', en: 'English', zh: 'Simplified Chinese (中文)', ko: 'Korean (한국어)' };
+            const btn = document.getElementById('translateBtn');
+            const out = document.getElementById('translateOutput');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Translating...</span>';
+            out.value = 'Translating with Gemini AI...';
+
+            try {
+                const text = await callGeminiText(
+                    `Translate the following text accurately and naturally into ${langNames[target]}. Return ONLY the translation.\n\n${input}`,
+                    'You are a professional multilingual translator specializing in Khmer, English, Chinese, and Korean.'
+                );
+                out.value = text.trim();
+                showToast(`Translated to ${langNames[target]}!`);
+            } catch {
+                out.value = 'Translation failed. Please try again.';
+                showToast('Translation request failed.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i><span>Translate with AI</span>';
+            }
+        }
+
+        function speakTranslatedOutput() {
+            const text = document.getElementById('translateOutput').value.trim() || document.getElementById('translateInput').value.trim();
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            const target = document.getElementById('translateTarget').value;
+            utter.lang = target === 'km' ? 'km-KH' : (target === 'zh' ? 'zh-CN' : (target === 'ko' ? 'ko-KR' : 'en-US'));
+            window.speechSynthesis.speak(utter);
+            showToast('Playing speech preview...');
+        }
+
+        // TELEGRAM BOT GOOGLE APPS SCRIPT WEBHOOK GENERATOR
+        function generateBotBlueprint() {
+            const token = document.getElementById('botTokenInput').value.trim() || 'YOUR_BOT_TOKEN_HERE';
+            const chatId = document.getElementById('botChatIdInput').value.trim() || 'YOUR_ADMIN_CHAT_ID';
+            const wf = document.getElementById('botWorkflow').value;
+
+            const code = `// Heng Tool — Telegram Bot Webhook (Google Apps Script)
+// Paste into script.google.com -> Deploy as Web App
+const BOT_TOKEN = "${token}";
+const ADMIN_CHAT_ID = "${chatId}";
+const PAYWAY_LINK = "${PAYWAY_URL}";
+const WORKFLOW = "${wf}";
+
+function sendMessage(chatId, text) {
+  const url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+  UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify({ chat_id: chatId, text: text, parse_mode: "HTML" })
+  });
+}
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const msg = data.message;
+  if (!msg || !msg.text) return HtmlService.createHtmlOutput("OK");
+
+  const userChatId = msg.chat.id;
+  const text = msg.text.trim();
+
+  if (text === "/start") {
+    sendMessage(userChatId, "👋 <b>Welcome to Heng Tool AI Bot!</b>\\n\\nUse /pay for our ABA PayWay link or send any message to reach our team.");
+  } else if (text === "/pay" || text.toLowerCase().includes("pay")) {
+    sendMessage(userChatId, "💳 <b>Pay via ABA PayWay:</b>\\n" + PAYWAY_LINK);
+  } else {
+    sendMessage(userChatId, "✅ Thank you! Your message has been forwarded to Heng Tool.");
+    sendMessage(ADMIN_CHAT_ID, "📩 <b>New Bot Message</b>\\nFrom: " + (msg.from.first_name || "User") + "\\nText: " + text);
+  }
+  return HtmlService.createHtmlOutput("OK");
+}`;
+
+            document.getElementById('botOutput').value = code;
+            showToast('Ready-to-paste Code.gs generated!');
+        }
+
+        let isRecordingSample = false;
+        let recordTimeout;
+        function toggleRecordSample() {
+            const btnLabel = document.getElementById('recordBtnLabel');
+            const statusEl = document.getElementById('sampleStatus');
+            const wave = document.getElementById('waveformContainer');
+            if (!isRecordingSample) {
+                isRecordingSample = true;
+                btnLabel.textContent = 'Recording...';
+                statusEl.textContent = 'Capturing clean voice profile (5s)...';
+                wave.classList.add('waveform-active');
+                recordTimeout = setTimeout(() => {
+                    isRecordingSample = false;
+                    btnLabel.textContent = 'Record 5s';
+                    statusEl.textContent = 'Recorded sample ready (48kHz profile saved)';
+                    wave.classList.remove('waveform-active');
+                    showToast('5s voice sample captured successfully!');
+                }, 2500);
+            } else {
+                clearTimeout(recordTimeout);
+                isRecordingSample = false;
+                btnLabel.textContent = 'Record 5s';
+                wave.classList.remove('waveform-active');
+                statusEl.textContent = 'Recording stopped. Sample ready.';
+            }
+        }
+
+        function applyVoicePreset() {
+            const preset = document.getElementById('voicePreset').value;
+            const pitch = document.getElementById('voicePitch');
+            const speed = document.getElementById('voiceSpeed');
+            const stability = document.getElementById('voiceStability');
+            if (preset === 'km-studio') { pitch.value = 1.0; speed.value = 0.95; stability.value = 88; }
+            else if (preset === 'km-warm') { pitch.value = 0.92; speed.value = 0.9; stability.value = 84; }
+            else if (preset === 'en-creator') { pitch.value = 1.05; speed.value = 1.08; stability.value = 78; }
+            else if (preset === 'en-calm') { pitch.value = 0.88; speed.value = 0.92; stability.value = 92; }
+            else if (preset === 'zh-modern') { pitch.value = 1.02; speed.value = 1.0; stability.value = 86; }
+            updateVoiceSliderLabels();
+            showToast('Voice preset profile applied!');
+        }
+
+        function updateVoiceSliderLabels() {
+            document.getElementById('pitchVal').textContent = parseFloat(document.getElementById('voicePitch').value).toFixed(2);
+            document.getElementById('speedVal').textContent = `${parseFloat(document.getElementById('voiceSpeed').value).toFixed(2)}x`;
+            document.getElementById('stabilityVal').textContent = `${document.getElementById('voiceStability').value}%`;
+        }
+
+        function updateCharCount() {
+            const len = document.getElementById('cloneTextInput').value.length;
+            document.getElementById('charCount').textContent = `${len} / 500`;
+        }
+
+        function setWavePlaying(playing, label) {
+            const wave = document.getElementById('waveformContainer');
+            const status = document.getElementById('waveStatus');
+            if (playing) {
+                wave.classList.add('waveform-active');
+                status.innerHTML = `<span class="w-2 h-2 rounded-full bg-tealaccent animate-pulse"></span><span>${label}</span>`;
+            } else {
+                wave.classList.remove('waveform-active');
+                status.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span><span>${label}</span>`;
+            }
+        }
+
+        function synthesizeClonedVoice() {
+            const text = document.getElementById('cloneTextInput').value.trim();
+            if (!text) {
+                showToast('Please enter text to synthesize.');
+                return;
+            }
+            const pitch = parseFloat(document.getElementById('voicePitch').value);
+            const rate = parseFloat(document.getElementById('voiceSpeed').value);
+            const preset = document.getElementById('voicePreset').value;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.pitch = pitch;
+                utter.rate = rate;
+                if (preset.startsWith('km')) utter.lang = 'km-KH';
+                else if (preset.startsWith('zh')) utter.lang = 'zh-CN';
+                else utter.lang = 'en-US';
+
+                utter.onstart = () => setWavePlaying(true, 'Synthesizing & playing AI voice...');
+                utter.onend = () => setWavePlaying(false, 'Playback finished');
+                utter.onerror = () => setWavePlaying(false, 'Preview finished');
+
+                setWavePlaying(true, 'Synthesizing & playing AI voice...');
+                window.speechSynthesis.speak(utter);
+            } else {
+                setWavePlaying(true, 'Simulating waveform preview...');
+                setTimeout(() => setWavePlaying(false, 'Preview finished'), 2600);
+            }
+        }
+
+        function stopClonedVoice() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            setWavePlaying(false, 'Stopped');
+        }
+
+        function copyTextFallback(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(msg || 'Copied to clipboard!');
+        }
+
+        function copyVoiceSettings() {
+            const preset = document.getElementById('voicePreset').options[document.getElementById('voicePreset').selectedIndex].text;
+            const summary = `Heng Tool AI Voice Clone Config\nPreset: ${preset}\nPitch: ${document.getElementById('voicePitch').value}\nSpeed: ${document.getElementById('voiceSpeed').value}x\nStability: ${document.getElementById('voiceStability').value}%\nSample: ${document.getElementById('sampleStatus').textContent}`;
+            copyTextFallback(summary, 'Voice clone settings copied!');
+        }
+
+        function copyElementText(id) {
+            const el = document.getElementById(id);
+            if (!el || !el.value.trim()) { showToast('Nothing to copy yet.'); return; }
+            copyTextFallback(el.value, 'Copied to clipboard!');
+        }
+
+        // Script & Lyrics Writer
+        function generateScriptOutput() {
+            const topic = document.getElementById('scriptTopic').value.trim() || 'Smart AI Automation for Business';
+            const format = document.getElementById('scriptFormat').value;
+            let output = '';
+            if (format === 'tiktok') {
+                output = `[HOOK - 0:00]\nStop wasting hours on manual work! Here is how ${topic} changes everything.\n\n[BODY - 0:06]\n1. Automate your daily replies with Heng Tool AI.\n2. Clone your studio voice in seconds.\n3. Scale faster with real-time workflows.\n\n[CTA - 0:24]\nMessage Heng Tool today to launch your own AI system!`;
+            } else if (format === 'youtube') {
+                output = `[INTRO]\nHey everyone, welcome back! Today we are breaking down ${topic} and showing you how modern AI tools turn complex workflows into effortless automation.\n\n[TEASER]\nStick around until the end because we'll demo a live AI voice clone right inside Heng Tool Studio.`;
+            } else {
+                output = `[Verse 1]\nNeon lights across Phnom Penh tonight,\nIdeas turning into code so bright.\n${topic} running smooth and fast,\nBuilding the future, built to last.\n\n[Chorus]\nOh, Heng Tool AI, leading the way,\nVoice and automation lighting up the day!`;
+            }
+            document.getElementById('scriptOutput').value = output;
+            showToast('AI script generated!');
+        }
+
+        // Image Prompt Generator
+        function generateImagePrompt() {
+            const subject = document.getElementById('promptSubject').value.trim() || 'Futuristic Phnom Penh skyline with glowing AI data streams';
+            const style = document.getElementById('promptStyle').value;
+            const styleMap = {
+                cinematic: 'ultra-detailed cinematic photography, 8K resolution, dramatic volumetric lighting, shallow depth of field, shot on 35mm lens',
+                cyberpunk: 'cyberpunk neon aesthetic, glowing cyan and electric blue reflections, rainy night atmosphere, futuristic high-tech details',
+                '3d': 'stylized 3D render, Unreal Engine 5 quality, soft global illumination, glossy materials, vibrant contrast',
+                minimal: 'clean minimalist luxury composition, dark navy background, subtle teal and gold rim lighting, studio quality'
+            };
+            document.getElementById('promptOutput').value = `${subject}, ${styleMap[style]}, crisp textures, balanced composition --ar 16:9 --v 6`;
+            showToast('Pro AI image prompt ready!');
+        }
+
+        // Quick Translator & TTS
+        function runQuickTranslate() {
+            const input = document.getElementById('translateInput').value.trim();
+            const target = document.getElementById('translateTarget').value;
+            if (!input) { showToast('Please enter text to translate.'); return; }
+            const sampleMap = {
+                km: `សួស្តី! ស្វាគមន៍មកកាន់ Heng Tool AI Automation Hub។\n\n[Source]: ${input}`,
+                en: `Hello! Welcome to the Heng Tool AI Automation Hub.\n\n[Source]: ${input}`,
+                zh: `你好！欢迎来到 Heng Tool AI 自动化中心。\n\n[Source]: ${input}`
+            };
+            document.getElementById('translateOutput').value = sampleMap[target];
+            showToast('Translation preview updated!');
+        }
+
+        function speakTranslatedOutput() {
+            const text = document.getElementById('translateOutput').value.trim() || document.getElementById('translateInput').value.trim();
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            const target = document.getElementById('translateTarget').value;
+            utter.lang = target === 'km' ? 'km-KH' : (target === 'zh' ? 'zh-CN' : 'en-US');
+            window.speechSynthesis.speak(utter);
+            showToast('Playing speech preview...');
+        }
+
+        // Telegram Bot Builder
+        function generateBotBlueprint() {
+            const botName = document.getElementById('botNameInput').value.trim() || 'HengToolAIBot';
+            const wf = document.getElementById('botWorkflow').value;
+            const json = {
+                bot_name: botName,
+                provider: 'Heng Tool AI Automation',
+                workflow: wf,
+                languages: ['km', 'en', 'zh'],
+                payment_link: PAYWAY_URL,
+                triggers: ['/start', '/voice_clone', '/payment', '/support'],
+                status: 'ready_to_deploy'
+            };
+            document.getElementById('botOutput').value = JSON.stringify(json, null, 2);
+            showToast('Telegram Bot workflow JSON generated!');
+        }
+
+        // Initialize on window load
+        window.onload = function() {
+            updatePhnomPenhClock();
+            setInterval(updatePhnomPenhClock, 1000);
+            initWaveformBars();
+            updateCharCount();
+        };
+    </script>
+</body>
+</html>
+```
